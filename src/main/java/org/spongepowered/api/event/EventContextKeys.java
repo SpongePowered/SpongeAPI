@@ -34,17 +34,21 @@ import org.spongepowered.api.block.transaction.BlockTransaction;
 import org.spongepowered.api.data.type.HandType;
 import org.spongepowered.api.entity.Entity;
 import org.spongepowered.api.entity.living.Living;
+import org.spongepowered.api.entity.living.player.CooldownTracker;
 import org.spongepowered.api.entity.living.player.Player;
 import org.spongepowered.api.entity.living.player.User;
+import org.spongepowered.api.event.block.InteractBlockEvent;
 import org.spongepowered.api.event.cause.entity.DismountType;
 import org.spongepowered.api.event.cause.entity.MovementType;
 import org.spongepowered.api.event.cause.entity.SpawnType;
 import org.spongepowered.api.event.cause.entity.damage.DamageType;
 import org.spongepowered.api.event.cause.entity.damage.source.DamageSource;
+import org.spongepowered.api.event.item.inventory.InteractItemEvent;
 import org.spongepowered.api.item.inventory.ItemStackSnapshot;
 import org.spongepowered.api.profile.GameProfile;
 import org.spongepowered.api.projectile.source.ProjectileSource;
 import org.spongepowered.api.service.permission.Subject;
+import org.spongepowered.api.util.Ticks;
 import org.spongepowered.api.world.LocatableBlock;
 import org.spongepowered.api.world.Location;
 import org.spongepowered.api.world.World;
@@ -161,6 +165,19 @@ public final class EventContextKeys {
      * Used when an {@link Living} ignites causing an {@link Explosion}.
      */
     public static final EventContextKey<Living> IGNITER = EventContextKeys.key(ResourceKey.sponge("igniter"), Living.class);
+
+    /**
+     * Used when a {@link Player} interacts with an item that is on
+     * cooldown, and holds the remaining cooldown. This is present on
+     * {@link InteractItemEvent.Secondary.Pre} and
+     * {@link InteractBlockEvent.Secondary.Pre}.
+     * <p>
+     * Vanilla skips using the item for these interactions, but a block
+     * that is interacted with may still react, such as a chest opening.
+     *
+     * @see CooldownTracker
+     */
+    public static final EventContextKey<Ticks> ITEM_COOLDOWN = EventContextKeys.key(ResourceKey.sponge("item_cooldown"), Ticks.class);
 
     /**
      * Represents the last {@link DamageSource} to an {@link Entity}.
