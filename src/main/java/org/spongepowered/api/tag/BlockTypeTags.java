@@ -627,6 +627,8 @@ public final class BlockTypeTags {
 
     public static final DefaultedTag<BlockType> WALL_POST_OVERRIDE = BlockTypeTags.key(ResourceKey.minecraft("wall_post_override"));
 
+    public static final DefaultedTag<BlockType> WALL_SIDE_SHAPE_OVERRIDE = BlockTypeTags.key(ResourceKey.minecraft("wall_side_shape_override"));
+
     public static final DefaultedTag<BlockType> WALL_SIGNS = BlockTypeTags.key(ResourceKey.minecraft("wall_signs"));
 
     public static final DefaultedTag<BlockType> WALLS = BlockTypeTags.key(ResourceKey.minecraft("walls"));
