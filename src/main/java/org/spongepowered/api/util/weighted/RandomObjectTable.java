@@ -174,7 +174,7 @@ public abstract class RandomObjectTable<T> implements Collection<TableEntry<T>> 
      */
     public boolean containsAllObjects(Collection<?> c) {
         for (Object e : c) {
-            if (!this.contains(e)) {
+            if (!this.containsObject(e)) {
                 return false;
             }
         }
