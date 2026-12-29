@@ -32,6 +32,18 @@ import java.util.List;
 public class TestWeightedTable {
 
     @Test
+    public void testContainsAllObjects() {
+        final WeightedTable<String> table = new WeightedTable<>();
+        final WeightedObject<String> apple = new WeightedObject<>("apple", 2);
+        table.add(apple);
+        table.add("bread", 1);
+
+        Assertions.assertTrue(table.containsAllObjects(List.of(apple, "bread")));
+        Assertions.assertFalse(table.containsAllObjects(List.of("bread", "carrot")));
+        Assertions.assertFalse(table.containsAll(List.of(apple, "bread")));
+    }
+
+    @Test
     public void test() {
         final RiggedRandom rand = new RiggedRandom();
         final WeightedTable<Object> table = new WeightedTable<>();
