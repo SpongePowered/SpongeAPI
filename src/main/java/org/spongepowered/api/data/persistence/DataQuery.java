@@ -201,7 +201,7 @@ public final class DataQuery implements Iterable<String> {
         for (int i = 0; i < this.parts.size() - 1; i++) {
             parts.add(this.parts.get(i));
         }
-        return new DataQuery(parts);
+        return new DataQuery(Collections.unmodifiableList(parts));
     }
 
     /**
