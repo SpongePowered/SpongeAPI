@@ -128,6 +128,12 @@ class DataQueryTest {
         Assertions.assertEquals(single.pop(), empty);
     }
 
+    @Test
+    void testPoppedPartsAreImmutable() {
+        final DataQuery parent = DataQuery.of("player", "inventory", "slot").pop();
+        Assertions.assertThrows(UnsupportedOperationException.class, () -> parent.parts().set(0, "other"));
+    }
+
     /**
      * Method: last()
      */
